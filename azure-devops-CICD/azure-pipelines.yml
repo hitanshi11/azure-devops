@@ -1,0 +1,15 @@
+trigger:
+- main
+
+steps:
+- task: Docker@2
+  inputs:
+    command: buildAndPush
+    repository: flaskapp
+    dockerfile: dockerfile
+    containerRegistry: ACR
+    tags: latest
+
+- script: |
+    kubectl apply -f deployment.yaml
+    kubectl apply -f service.yaml
